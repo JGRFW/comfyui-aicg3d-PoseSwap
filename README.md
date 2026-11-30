@@ -5,13 +5,15 @@
 项目作者/维护者：JGRFW。项目源代码采用 MIT License，版权声明见 [LICENSE](LICENSE)，上游作者与素材来源见 [AUTHORS.md](AUTHORS.md)。
 
 > [!IMPORTANT]
-> 本仓库不是一份已完成权利清理的素材包。第三方素材被包含在仓库中，不等于项目作者拥有、授权、认可或保证其可再分发、可商用。
-> MIT 只覆盖项目源代码。`library/`、`garments/`、`portraits/` 中的图片和索引属于第三方素材，不在 MIT 范围内；模型权重也不随仓库提供。
-> 当前姿势图库明确限制商业使用，服装图库未找到覆盖再分发的许可证，人像图库虽标注 CC0 但同时请求避免再分发。公开发布完整素材包前必须阅读 [LEGAL_AND_SAFETY.md](LEGAL_AND_SAFETY.md)、[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)。免责声明不能替代授权。
+> **三套本地图库已从本仓库整体下架（2026-11-30），Git 历史已同步清理。** 本仓库现在只包含源代码与文档，**不再包含任何第三方图片素材**。原因、涉及范围与外挂图库配置方法见 [REMOVAL_NOTICE.md](REMOVAL_NOTICE.md)。
+>
+> 背景：姿势图库上游明确限制商业使用且未授权再分发，服装图库未找到覆盖再分发的许可证，人像图库虽标注 CC0 但原作者同时请求避免再分发图片数据。在未取得权利人书面授权前，本项目不再以任何形式公开分发这三套素材。
+>
+> MIT 只覆盖项目源代码；模型权重同样不随仓库提供。三套图库请通过 `AICG3D_*_LIBRARY` 环境变量或 `scripts/configure_portrait_library.py` 指向你自己合法取得的目录。
 >
 > 使用前请完整阅读 [DISCLAIMER.md](DISCLAIMER.md)、[NOTICE](NOTICE) 和 [AUTHORS.md](AUTHORS.md)。如你是权利人并认为相关内容不应分发，请通过 GitHub Issue 联系下架。
 >
-> 内容提示：姿势与服装索引包含成人向分类。项目仅面向成年人；不得用于未成年人性化、非自愿性化、冒充真实人物或其他违法用途。
+> 内容提示：部分上游素材索引包含成人向分类。项目仅面向成年人；不得用于未成年人性化、非自愿性化、冒充真实人物或其他违法用途。
 
 
 完全独立的 ComfyUI 插件：**换头换发 → Qwen Image 2.1 换姿势 → 换全套服装**，也可以使用 Qwen-Image-Edit-2511 做单次高保真换装。
@@ -22,21 +24,22 @@
 
 ## 图库来源与分发状态
 
-当前 GitHub `main` 仓库和完整开发目录保留三套本地图库；另可生成只含代码的 code-only 包供需要外挂图库的场景使用。两种模式都支持环境变量指向外部图库目录：
+**2026-11-30 起本仓库不再包含三套第三方图库**，仅保留源代码。历史版本中自带的 `library/`、`garments/`、`portraits/` 已全部移除并清理出 Git 历史。所有图库均改为外挂模式，通过环境变量指向你自己合法取得的目录：
 
 素材来源、许可与责任说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 [PORTRAIT_LIBRARY_NOTICE.md](PORTRAIT_LIBRARY_NOTICE.md)。
 
 | 依赖来源 | 说明 |
 | --- | --- |
-| **姿势图库** | **GitHub 主仓库自带**（`library/`，1439 张原图 + 1439 张缩略图 + 中文索引）；code-only 包默认排除 |
-| **服装图库** | **GitHub 主仓库自带**（`garments/`，1407 张服装参考图 + 索引）；code-only 包默认排除 |
-| **人像图库** | **GitHub 主仓库自带压缩版**（`portraits/`，1499 张 WebP + 缩略图 + 索引）；code-only 包默认排除 |
+| **姿势图库** | **不随仓库分发**。上游作者明确限制商业使用且未授权再分发；请自行从 [ai-pose-gallery](https://ai-pose-gallery.pages.dev/) 原站合法获取后，用 `AICG3D_POSE_LIBRARY` 环境变量指向该目录 |
+| **服装图库** | **不随仓库分发**。上游未提供覆盖再分发的许可证；请自行从 [nvzhuang](https://paipiange.github.io/nvzhuang/) 在线来源获取后，用 `AICG3D_GARMENT_LIBRARY` 环境变量指向该目录 |
+| **人像图库** | **不随仓库分发**。上游标注 CC0 但请求避免再分发；请按下方「人像图库首次安装」自行取得后配置 |
 | **图库浏览页面与路由** | 由本插件自带（`web/gallery.html`、`web/garment_gallery.html` + `/aicg3d_pose/*` 全部路由），不调用任何外部插件 |
 | **ComfyUI** | 0.43+（含原生 Qwen Image 2.1 与 Qwen-Image-Edit-2511 节点：`nodes_qwen.py` / `nodes_flux.py` / `nodes_cfg.py` / `nodes_model_advanced.py`） |
 | **模型权重** | 标准 `models/` 目录（见下表），ComfyUI 通用存放位置，不属于任何插件 |
 
 > 别人使用时只需：① 拷贝本插件整个目录到其 ComfyUI 的 `custom_nodes/`；
-> ② 按下方「依赖模型」准备好权重文件；③ 重启 ComfyUI。GitHub 主仓库包含三套本地图库；如使用 code-only 包，则需通过三个 `AICG3D_*_LIBRARY` 环境变量指向外部素材目录。
+> ② 通过三个 `AICG3D_*_LIBRARY` 环境变量指向你自己合法取得的外部图库目录；
+> ③ 按下方「依赖模型」准备好权重文件；④ 重启 ComfyUI。
 
 ## 安装
 
@@ -52,7 +55,7 @@ git clone https://github.com/JGRFW/comfyui-aicg3d-PoseSwap.git
 
 ### 人像图库首次安装
 
-GitHub `main` 仓库包含 `portraits/img/` 和 `portraits/data/`。如果你下载的是 code-only 包，或安装器只复制了源码，页面会显示“还没有安装人像图库”；此时按下面的命令配置外部图库，或者从 GitHub 下载完整仓库。
+自 2026-11-30 起，本仓库**不再包含** `portraits/`。首次使用时页面会显示"还没有安装人像图库"，请按下面的命令配置你自己合法取得的外部图库。
 
 先从合法来源取得兼容的 `comfyui-portrait-gallery/library`，然后运行：
 
@@ -269,7 +272,7 @@ Qwen Edit 对泛称“鞋”很容易继续沿用原鞋；明确告诉它 `socks
 - 路由自服务：`/aicg3d_pose/catalog`、`/aicg3d_pose/assets/`、`/aicg3d_pose/gallery`、
   `/aicg3d_pose/garments/catalog`、`/aicg3d_pose/garments/assets/`、`/aicg3d_pose/garments/gallery`。
 - 人像路由：`/aicg3d_pose/portraits/catalog`、`/aicg3d_pose/portraits/thumb/`、`/aicg3d_pose/portraits/gallery`。
-- 图库从插件 `library/` 加载姿势、`garments/` 加载服装均为本插件自带。
+- 图库加载目录由 `AICG3D_POSE_LIBRARY` / `AICG3D_GARMENT_LIBRARY` 环境变量指定，本仓库不包含姿势与服装图库。
 - 人像从插件 `portraits/` 加载，不依赖外部图库或 `E:` 盘。
 - Qwen 2.1 多参考图、单换装、单换脸和三段完整链路均已在 ComfyUI API 中运行成功。
 - 顺序预览事件已验证按 `换头像 → 换姿势 → 换服饰` 到达。
